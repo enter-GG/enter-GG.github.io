@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingresa tu código 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="pagina-acceso">
+  <main class="caja-codigo">
+    <h1>¡Feliz Navidad 2026!</h1>
+    <p class="subtitulo">Escribe tu código secreto de 5 dígitos para abrir tu carta</p>
+
+    <form id="form-codigo">
+      <input
+        type="text"
+        id="input-codigo"
+        maxlength="5"
+        inputmode="numeric"
+        pattern="[0-9]{5}"
+        placeholder="00000"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-pino">Abrir carta ✉️</button>
+    </form>
+
+    <p id="mensaje-error" class="error-codigo" aria-live="polite"></p>
+  </main>
+
+  <script>
+    // Personaliza estampilla, nombre y mensaje de cada uno de tus 10 amigos
+    const CODIGOS = {
+      "10123": {
+        estampilla: "img/estampilla1.jpg",
+        amigo: "",
+        mensaje: "Felices Fistas, me debes mi elote!"
+      },
+      "20124": {
+        estampilla: "img/estampilla2.png",
+        amigo: "",
+        mensaje: "Feliz navidad Bro, que te la pases bien"
+      },
+      "31904": {
+        estampilla: "img/estampilla3.png",
+        amigo: "",
+        mensaje: "Felices Fiestas."
+      },
+      "45820": {
+        estampilla: "img/estampilla4.png",
+        amigo: "",
+        mensaje: "Gracias por tu apoyo y amistad este año. ¡Felices Fiestas!"
+      },
+      "56192": {
+        estampilla: "img/estampilla5.png",
+        amigo: "",
+        mensaje: "Felices Fiestas!"
+      },
+      "67308": {
+        estampilla: "img/estampilla6.png",
+        amigo: "",
+        mensaje: "¡Feliz Navidad y lo mejor para el año nuevo!"
+      },
+      "78415": {
+        estampilla: "img/estampilla7.png",
+        amigo: "",
+        mensaje: "Exito!"
+      },
+      "89526": {
+        estampilla: "img/estampilla8.png",
+        amigo: "",
+        mensaje: "Felices fiestas!"
+      },
+      "00001": {
+        estampilla: "img/estampilla9.png",
+        amigo: "",
+        mensaje: "Felices fiestas!"
+      },
+      "11229": {
+        estampilla: "img/estampilla10.png",
+        amigo: "",
+        mensaje: "Cerramos el 2026 ¡Feliz Navidad y próspero Año Nuevo!"
+      },
+      "20109": {
+        estampilla: "img/estampilla10.png",
+        amigo: "",
+        mensaje: "Holaaa que te la pases muy bien en esta navidad DENS te quiero musho felices fiestas!"
+      }
+      
+    };
+
+    const form = document.getElementById("form-codigo");
+    const input = document.getElementById("input-codigo");
+    const errorMsg = document.getElementById("mensaje-error");
+
+    input.addEventListener("input", () => {
+      input.value = input.value.replace(/\D/g, "").slice(0, 5);
+      errorMsg.textContent = "";
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const codigo = input.value.trim();
+
+      if (!CODIGOS[codigo]) {
+        errorMsg.textContent = "Ese código de 5 dígitos no es válido. Inténtalo de nuevo.";
+        return;
+      }
+
+      sessionStorage.setItem("codigoAmigo", codigo);
+      sessionStorage.setItem("datosAmigo", JSON.stringify(CODIGOS[codigo]));
+      // Activamos el sonido de campanas al abrir la carta
+      sessionStorage.setItem("sonarNavidad", "1");
+      window.location.href = "carta.html";
+    });
+  </script>
+</body>
+</html>

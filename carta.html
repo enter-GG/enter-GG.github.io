@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Navidad 2026!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="pagina-carta">
+  <main class="postal">
+    <div class="marco-dorado">
+      <span class="adorno esquina-si">🎄✨</span>
+      <span class="adorno esquina-sd">✨🎄</span>
+      <span class="adorno esquina-ii">🎁❄️</span>
+      <span class="adorno esquina-id">❄️🎁</span>
+
+      <div class="contenido-postal">
+        <section class="texto-postal">
+          <h1 id="titulo-saludo">¡Gracias por ser<br />parte de mi 2026!</h1>
+          <p id="mensaje-amigo" class="mensaje-personal"></p>
+          <h2>Feliz Navidad y<br />Próspero Año Nuevo</h2>
+          <p class="firma">✦ Con mucho cariño ✦</p>
+
+          <div class="acciones-carta">
+            <button id="btn-silenciar" class="btn-sonido" type="button">🔊 Silenciar</button>
+            <a href="pino.html" class="btn-pino">Ver tu sorpresa 🎄</a>
+          </div>
+        </section>
+
+        <aside class="estampilla" aria-label="Estampilla postal">
+          <div class="estampilla-interior">
+            <img id="img-estampilla" src="img/estampilla1.jpg" alt="Estampilla navideña" />
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="sonido.js"></script>
+  <script>
+    // 1. Cargar estampilla, nombre y mensaje según el código de 5 dígitos
+    const guardado = sessionStorage.getItem("datosAmigo");
+    if (!guardado) {
+      window.location.href = "index.html";
+    } else {
+      const datos = JSON.parse(guardado);
+      const imgEl = document.getElementById("img-estampilla");
+      imgEl.src = datos.estampilla;
+
+      imgEl.onerror = () => {
+        imgEl.alt = "No se encontró " + datos.estampilla;
+      };
+
+      if (datos.amigo) {
+        document.getElementById("titulo-saludo").innerHTML =
+          `¡Gracias, ${datos.amigo}, por ser<br />parte de mi 2026!`;
+      }
+
+      const msgEl = document.getElementById("mensaje-amigo");
+      msgEl.textContent = datos.mensaje || "Que estas fiestas estén llenas de alegría y buenos momentos.";
+    }
+
+    // 2. Música continua y botón para silenciar
+    const btnSilenciar = document.getElementById("btn-silenciar");
+    MUSICA_NAVIDAD.iniciarContinuo();
+    MUSICA_NAVIDAD.actualizarBoton(btnSilenciar);
+
+    btnSilenciar.addEventListener("click", () => {
+      MUSICA_NAVIDAD.alternarSilencio();
+      MUSICA_NAVIDAD.actualizarBoton(btnSilenciar);
+    });
+
+    window.addEventListener("pointerdown", () => {
+      MUSICA_NAVIDAD.iniciarContinuo();
+    }, { once: true });
+  </script>
+</body>
+</html>

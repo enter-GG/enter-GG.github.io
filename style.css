@@ -1,0 +1,302 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- ESTILOS DE LA CARTA (index.html) --- */
+body.pagina-carta {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(circle at center, #2b070c 0%, #120205 100%);
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.postal {
+  width: 100%;
+  max-width: 780px;
+  background: radial-gradient(circle at 30% 30%, #9b111e 0%, #6e0812 100%);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(0, 0, 0, 0.35);
+  border: 3px solid #2e5a36;
+}
+
+.marco-dorado {
+  position: relative;
+  border: 2px solid #d4af37;
+  border-radius: 10px;
+  padding: 36px 28px;
+  background-image: radial-gradient(rgba(255, 223, 128, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.adorno {
+  position: absolute;
+  font-size: 1.35rem;
+  user-select: none;
+}
+.esquina-si { top: 10px; left: 12px; }
+.esquina-sd { top: 10px; right: 12px; }
+.esquina-ii { bottom: 10px; left: 12px; }
+.esquina-id { bottom: 10px; right: 12px; }
+
+.contenido-postal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.texto-postal {
+  flex: 1;
+  text-align: center;
+  color: #fdf6e3;
+}
+
+.texto-postal h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #fff8e7;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  margin-bottom: 14px;
+}
+
+.texto-postal h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #f7e7b4;
+  margin-bottom: 14px;
+}
+
+.firma {
+  font-style: italic;
+  color: #e8c97a;
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+.btn-pino {
+  display: inline-block;
+  padding: 13px 26px;
+  background: linear-gradient(135deg, #f3d06b 0%, #c89628 100%);
+  color: #2b090c;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-pino:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.65);
+}
+
+/* Estampilla derecha */
+.estampilla {
+  width: 155px;
+  height: 190px;
+  background: #fdf6e3;
+  padding: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border: 4px dashed #d4af37;
+}
+
+.estampilla-interior {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid #b58d2b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #9e7720;
+  gap: 6px;
+}
+
+.estampilla-interior span {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.estampilla-interior small {
+  font-family: "Great Vibes", cursive;
+  font-size: 1.5rem;
+}
+
+.estrella-sello {
+  font-size: 1.2rem;
+  color: #c89628;
+}
+
+/* Adaptación a pantallas de celular */
+@media (max-width: 640px) {
+  .contenido-postal {
+    flex-direction: column;
+  }
+  .estampilla {
+    width: 130px;
+    height: 155px;
+  }
+}
+
+/* --- ESTILOS DEL PINO (pino.html) --- */
+body.pagina-pino {
+  background: #030408;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+#escena {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.controles-pino {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.btn-volver {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6edf3;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s;
+}
+
+.btn-volver:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* --- PANTALLA DE CÓDIGO (index.html) --- */
+body.pagina-acceso {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(circle at center, #2b070c 0%, #120205 100%);
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.caja-codigo {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  padding: 36px 24px;
+  border-radius: 14px;
+  background: radial-gradient(circle at top, #9b111e 0%, #6e0812 100%);
+  border: 2px solid #d4af37;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  color: #fdf6e3;
+}
+
+.caja-codigo h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 3rem;
+  font-weight: 400;
+  color: #fff8e7;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: #f7e7b4;
+  font-size: 0.98rem;
+  margin-bottom: 22px;
+}
+
+#form-codigo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+#input-codigo {
+  width: 190px;
+  text-align: center;
+  font-size: 2rem;
+  letter-spacing: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #d4af37;
+  background: #1b0508;
+  color: #fff8e7;
+  font-family: monospace;
+}
+
+#input-codigo:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.45);
+}
+
+.error-codigo {
+  min-height: 22px;
+  margin-top: 12px;
+  color: #ffd166;
+  font-size: 0.9rem;
+}
+
+/* --- IMAGEN DENTRO DE LA ESTAMPILLA --- */
+.estampilla-interior img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mensaje-personal {
+  max-width: 440px;
+  margin: 0 auto 16px;
+  color: #fff3d1;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.acciones-carta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-sonido {
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #e8c97a;
+  background: rgba(255, 248, 231, 0.12);
+  color: #fff8e7;
+  font-family: "Playfair Display", serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-sonido:hover {
+  background: rgba(255, 248, 231, 0.22);
+  transform: translateY(-1px);
+}

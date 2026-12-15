@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Árbol de Navidad</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="pagina-pino">
+  <canvas id="escena"></canvas>
+
+  <div class="controles-pino">
+    <a href="carta.html" class="btn-volver">← Volver a la carta</a>
+    <button id="btn-silenciar-pino" class="btn-volver" type="button">🔊 Silenciar</button>
+    <button id="btn-reiniciar" class="btn-volver" type="button">↻ Repetir animación</button>
+  </div>
+
+  <script src="sonido.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const btnPino = document.getElementById("btn-silenciar-pino");
+    MUSICA_NAVIDAD.iniciarContinuo();
+    MUSICA_NAVIDAD.actualizarBoton(btnPino);
+
+    btnPino.addEventListener("click", () => {
+      MUSICA_NAVIDAD.alternarSilencio();
+      MUSICA_NAVIDAD.actualizarBoton(btnPino);
+    });
+
+    // En navegadores móviles, asegura que el audio arranque si se pausó al cambiar de página
+    window.addEventListener("pointerdown", () => {
+      MUSICA_NAVIDAD.iniciarContinuo();
+    }, { once: true });
+  </script>
+</body>
+</html>
